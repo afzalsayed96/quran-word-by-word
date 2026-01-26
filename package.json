@@ -1,0 +1,35 @@
+{
+  "name": "quranic",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "import:quran": "ts-node scripts/import-quran.ts",
+    "test:queries": "ts-node scripts/test-queries.ts",
+    "demo": "ts-node scripts/demo.ts",
+    "top-words": "ts-node scripts/top-words.ts",
+    "top-words-lemma": "ts-node scripts/top-words-with-lemma.ts",
+    "top-bigrams": "ts-node scripts/top-bigrams.ts",
+    "top-trigrams": "ts-node scripts/top-trigrams.ts",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:studio": "prisma studio"
+  },
+  "author": "",
+  "license": "ISC",
+  "keywords": [],
+  "description": "",
+  "devDependencies": {
+    "@types/node": "^25.0.10",
+    "prisma": "^6.19.2",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "@prisma/adapter-better-sqlite3": "^7.3.0",
+    "@prisma/client": "^6.19.2",
+    "better-sqlite3": "^12.6.2",
+    "csv-parse": "^6.1.0",
+    "dotenv": "^17.2.3",
+    "iconv-lite": "^0.7.2"
+  }
+}

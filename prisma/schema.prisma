@@ -1,0 +1,43 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Word {
+  id          Int     @id @default(autoincrement())
+  textUthmani String
+  textImlaai  String?
+  root        String?
+  lemma       String?
+  morphology  Json?
+
+  occurrences WordOccurrence[]
+
+  @@index([lemma])
+  @@index([root])
+  @@index([textUthmani])
+}
+
+model WordOccurrence {
+  id     Int  @id @default(autoincrement())
+  word   Word @relation(fields: [wordId], references: [id])
+  wordId Int
+
+  surah       Int
+  ayah        Int
+  wordIndex   Int // position in the ayah (1-based)
+  globalIndex Int @unique // position across entire Quran (1-based)
+
+  prevWordId       Int? // FK to WordOccurrence.id
+  nextWordId       Int?
+  prevOccurrenceId Int? // FK to WordOccurrence.id
+  nextOccurrenceId Int?
+
+  @@unique([surah, ayah, wordIndex])
+  @@index([surah, ayah])
+  @@index([wordId])
+}

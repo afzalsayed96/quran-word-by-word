@@ -1,0 +1,4 @@
+- Implement this project from scratch in this repo.
+- Adjust CSV mapping to match the actual headers in Quranic.csv.
+- Then run the import script and show me example queries.
+- Read CURSOR.MD for detailed instructions.
