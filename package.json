@@ -12,7 +12,9 @@
     "top-bigrams": "ts-node scripts/top-bigrams.ts",
     "top-trigrams": "ts-node scripts/top-trigrams.ts",
     "prisma:migrate": "prisma migrate dev",
-    "prisma:studio": "prisma studio"
+    "prisma:studio": "prisma studio",
+    "api": "ts-node src/server.ts",
+    "api:dev": "ts-node --watch src/server.ts"
   },
   "author": "",
   "license": "ISC",
@@ -28,8 +30,10 @@
     "@prisma/adapter-better-sqlite3": "^7.3.0",
     "@prisma/client": "^6.19.2",
     "better-sqlite3": "^12.6.2",
+    "cors": "^2.8.6",
     "csv-parse": "^6.1.0",
     "dotenv": "^17.2.3",
+    "express": "^5.2.1",
     "iconv-lite": "^0.7.2"
   }
 }
